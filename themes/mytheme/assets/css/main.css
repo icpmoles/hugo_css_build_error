@@ -1,6 +1,7 @@
 @import "components/header.css";
 @import "components/footer.css";
-@import "/fonts/fonts.css";
+@import "/fonts/comic_neue/fonts.css";
+
 
 body {
   color: #222;

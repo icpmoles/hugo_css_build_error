@@ -6,10 +6,11 @@
   {{- with . | css.Build $opts }}
     {{- if hugo.IsDevelopment }}
         <style>{{ .Content | safeCSS  }}</style>
+        <link rel="stylesheet" href="{{ .RelPermalink }}" crossorigin="anonymous">
     {{- else }}
       {{- with . | fingerprint }}
-        <!-- <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"> -->
-           <style>{{ .Content | safeCSS  }}</style>
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+        <style>{{ .Content | safeCSS  }}</style>
       {{- end }}
     {{- end }}
   {{- end }}
