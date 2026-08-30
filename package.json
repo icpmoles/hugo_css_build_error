@@ -1,0 +1,26 @@
+{
+  "name": "hugo_css_build_error",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/icpmoles/hugo_css_build_error.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/icpmoles/hugo_css_build_error/issues"
+  },
+  "homepage": "https://github.com/icpmoles/hugo_css_build_error#readme",
+  "workspaces": [
+    "assets/js/shortcode_inject",
+    "packages/hugoautogen",
+    "assets/js/header_inject"
+  ]
+}

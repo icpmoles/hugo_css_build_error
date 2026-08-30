@@ -1,1 +1,33 @@
 <p>Copyright {{ now.Year }}. All rights reserved.</p>
+{{ if .IsHome  }}
+
+    {{ if .Param "dummy" }}    
+        {{- with resources.Get "/js/header_inject/index.ts" }}
+            {{$opts := dict
+                "loaders" (dict 
+                    ".png" "file"
+                )
+                "format" "esm"
+                "targetPath" (printf "/footer.js" )
+                "minify" (cond hugo.IsDevelopment false true)
+                "sourceMap" (cond hugo.IsDevelopment "external" "none")
+                "sourcesContent" false
+            }}  
+            {{- with . | js.Build $opts  }}    
+                {{ range .Data.Artifacts }}
+                    {{ if eq .MediaType.MainType "image" }}
+                        <img rel="preload" src="{{ .RelPermalink }}">
+                    {{ end }}
+                {{ end }}
+
+                {{ if hugo.IsDevelopment }}
+                    <script type="module" src="{{ .RelPermalink }}"></script>
+                {{ else }}
+                    {{ with . | fingerprint }}
+                    <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+                    {{ end }}
+                {{ end }}
+            {{- end }}
+        {{- end -}}
+    {{ end }}
+{{ end }}
